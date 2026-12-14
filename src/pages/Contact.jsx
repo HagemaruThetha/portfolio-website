@@ -1,5 +1,6 @@
 import { ArrowUpRight, Bird } from 'lucide-react'
 import { TechIcon } from '../components/TechIcon.jsx'
+import RavenForm from '../components/fx/RavenForm.jsx'
 import { PageHeader } from '../components/ui.jsx'
 import { profile } from '../data/cv.js'
 
@@ -15,7 +16,10 @@ export default function Contact() {
 
       <section className="band band--tight">
         <div className="container">
-          <ul className="contact-cards contact-cards--two">
+          <div className="contact-layout">
+            <RavenForm />
+            <div className="contact-side">
+          <ul className="contact-cards contact-cards--stack">
             <li>
               <a className="card contact-card" href={`mailto:${profile.email}`}>
                 <span className="contact-card__head">
@@ -39,6 +43,8 @@ export default function Contact() {
             </li>
           </ul>
           <p className="muted-line contact-note">References available on request, sealed and sent by raven</p>
+            </div>
+          </div>
         </div>
       </section>
     </>

@@ -295,3 +295,51 @@ export const stackLayers = [
     items: ['Cisco', 'VLANs', 'Access points', 'Structured cabling', 'Fiber', 'Server racks'],
   },
 ]
+
+// Home: why hire me, each point backed by the CV
+export const whyMe = [
+  {
+    title: 'From cable to cloud',
+    text: 'I have crimped RJ-45, racked servers and configured VLANs, then run EC2, S3 and RDS. I understand the whole path a request takes',
+  },
+  {
+    title: 'Regulated environments',
+    text: 'At Kenanga Investment Bank I handled remediation and incident priority under BNM RMiT, where stability and security come first',
+  },
+  {
+    title: 'Security minded',
+    text: 'Hardening scripts on Linux servers, SIEM investigations, a honeypot final year project and 2nd place at UUM CTF',
+  },
+  {
+    title: 'Writes it down',
+    text: 'System configurations, asset inventories, procedures and deployment records, kept up to date so the next person is not guessing',
+  },
+]
+
+// Home: frequently asked questions, answered from the CV
+export const faq = [
+  {
+    q: 'What roles are you looking for?',
+    a: 'Cloud engineering and infrastructure roles, where I can keep building on AWS operations, Linux and networking.',
+  },
+  {
+    q: 'Which AWS services have you used?',
+    a: 'EC2, S3, RDS, VPC, Route 53, IAM, CloudWatch, ECS, ECR and load balancers, in production at Kenanga Investment Bank and in my WordPress on AWS project.',
+  },
+  {
+    q: 'Do you have certifications?',
+    a: 'Two Cisco CCNA courses: Introduction to Networks, and Switching, Routing and Wireless Essentials.',
+  },
+  {
+    q: 'What are you doing now?',
+    a: 'I am a Junior Cloud Engineer at Stampede Solutions, working on Linux servers in Proxmox, Apache and PHP web servers, MySQL and server hardening.',
+  },
+  {
+    q: 'Which languages do you speak?',
+    a: 'Malay as my native language, English at an expert level, and Japanese as a beginner.',
+  },
+  {
+    q: 'How do I reach you?',
+    a: 'Send a raven through the form on the contact page, by email, or on LinkedIn.',
+  },
+]

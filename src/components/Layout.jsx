@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Bird, Menu, X } from 'lucide-react'
 import Dragons from './Dragons.jsx'
+import Cursor from './fx/Cursor.jsx'
+import Intro from './fx/Intro.jsx'
+import RavenFab from './fx/RavenFab.jsx'
+import ScrollProgress from './fx/ScrollProgress.jsx'
+import { useReveal, useSpotlight } from './fx/useReveal.js'
 import Sigil from './Sigil.jsx'
 import { TechIcon } from './TechIcon.jsx'
 import { profile } from '../data/cv.js'
@@ -106,8 +111,14 @@ export default function Layout() {
     if (!hash) window.scrollTo(0, 0)
   }, [pathname, hash])
 
+  useReveal(pathname)
+  useSpotlight()
+
   return (
     <>
+      <Intro />
+      <Cursor />
+      <ScrollProgress />
       <Dragons />
       <a className="skip-link" href="#main">
         Skip to content
@@ -117,6 +128,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      {pathname !== '/contact' && <RavenFab />}
     </>
   )
 }

@@ -16,12 +16,15 @@ import {
 import photo1200 from '../assets/zharif-aws-1200.webp'
 import photo640 from '../assets/zharif-aws-640.webp'
 import OffTheClock from '../components/OffTheClock.jsx'
+import DeedsShowcase from '../components/fx/DeedsShowcase.jsx'
+import Faq from '../components/fx/Faq.jsx'
+import ScrollFillText from '../components/fx/ScrollFillText.jsx'
+import WhySection from '../components/fx/WhySection.jsx'
 import Sigil from '../components/Sigil.jsx'
 import OrgLogo from '../components/OrgLogo.jsx'
 import StackBoard from '../components/StackBoard.jsx'
-import { TechIcon } from '../components/TechIcon.jsx'
 import { SectionTitle } from '../components/ui.jsx'
-import { experience, stackLayers, focusAreas, languages, profile, projects, stats } from '../data/cv.js'
+import { experience, stackLayers, focusAreas, languages, profile, stats } from '../data/cv.js'
 
 // Cloud and servers on the top row, security and network on the bottom
 const boardRows = [
@@ -33,6 +36,21 @@ const toolCount = stackLayers.reduce((n, l) => n + l.items.length, 0)
 const statIcons = [Briefcase, FolderGit2, BadgeCheck, GraduationCap]
 const focusIcons = [Cloud, Server, ShieldCheck]
 import { usePageTitle } from '../lib/site.js'
+
+// The portrait leans toward the pointer, like a painting catching the light
+function tilt(e) {
+  if (e.pointerType !== 'mouse') return
+  const r = e.currentTarget.getBoundingClientRect()
+  const x = (e.clientX - r.left) / r.width - 0.5
+  const y = (e.clientY - r.top) / r.height - 0.5
+  e.currentTarget.style.setProperty('--tilt-x', `${(-y * 8).toFixed(2)}deg`)
+  e.currentTarget.style.setProperty('--tilt-y', `${(x * 10).toFixed(2)}deg`)
+}
+
+function untilt(e) {
+  e.currentTarget.style.setProperty('--tilt-x', '0deg')
+  e.currentTarget.style.setProperty('--tilt-y', '0deg')
+}
 
 export default function Home() {
   usePageTitle()
@@ -82,7 +100,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <figure className="hero__photo">
+          <figure className="hero__photo" onPointerMove={tilt} onPointerLeave={untilt}>
             <Sigil size={92} className="hero__sigil" />
             <img
               src={photo640}
@@ -111,6 +129,15 @@ export default function Home() {
               )
             })}
           </dl>
+        </div>
+      </section>
+
+      <section className="band statement">
+        <div className="container">
+          <p className="statement__kicker" data-reveal>
+            The tale so far
+          </p>
+          <ScrollFillText text={profile.summary[0]} className="statement__text" />
         </div>
       </section>
 
@@ -158,25 +185,8 @@ export default function Home() {
 
       <section className="band">
         <div className="container">
-          <SectionTitle title="Great Deeds" icon={FolderGit2} link={{ to: '/projects', label: 'All deeds' }} />
-          <div className="project-grid">
-            {projects.map((p) => (
-              <Link key={p.id} to={`/projects#${p.id}`} className="card project-tile">
-                <span className="project__area">{p.area}</span>
-                <span className="project-tile__title">{p.title}</span>
-                <span className="project-tile__logos" aria-hidden="true">
-                  {p.stack.slice(0, 5).map((t) => (
-                    <TechIcon key={t} name={t} />
-                  ))}
-                </span>
-                <span className="muted-line">{p.summary}</span>
-                <span className="project-tile__more">
-                  Read more
-                  <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
+          <SectionTitle title="Great Deeds" icon={FolderGit2} />
+          <DeedsShowcase />
         </div>
       </section>
 
@@ -189,10 +199,12 @@ export default function Home() {
             {focusAreas.map((f, i) => {
               const Icon = focusIcons[i]
               return (
-              <article key={f.title} className="focus">
+              <article key={f.title} className="focus card" data-spotlight>
+                <span className="focus__numeral" aria-hidden="true">
+                  {['I', 'II', 'III'][i]}
+                </span>
                 <span className="focus__head">
                   <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-                  <span className="mono">{String(i + 1).padStart(2, '0')}</span>
                 </span>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
@@ -202,6 +214,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <WhySection />
+      <Faq />
     </>
   )
 }
