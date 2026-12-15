@@ -1,4 +1,5 @@
 import { GraduationCap, Languages, User } from 'lucide-react'
+import ChessSection from '../components/ChessSection.jsx'
 import OffTheClock from '../components/OffTheClock.jsx'
 import OrgLogo from '../components/OrgLogo.jsx'
 import { PageHeader, SectionTitle } from '../components/ui.jsx'
@@ -11,7 +12,7 @@ export default function About() {
         tag="01"
         kicker="Profile"
         title="About"
-        intro="Who I am, where I studied, the languages I speak and what I do off the clock"
+        intro="Who I am, where I studied, the languages I speak, my love of chess and what I do off the clock"
         meta={`${profile.role} · ${experience[0].company}`}
       />
 
@@ -82,6 +83,7 @@ export default function About() {
           </dl>
         </div>
       </section>
+      <ChessSection />
       <OffTheClock />
     </>
   )

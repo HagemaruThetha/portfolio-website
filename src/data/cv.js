@@ -343,3 +343,12 @@ export const faq = [
     a: 'Use the form on the contact page, send an email, or message me on LinkedIn.',
   },
 ]
+
+// About page: chess
+export const chess = {
+  title: 'Chess',
+  lead: 'I love playing chess.',
+  text: 'It trains the same habits I use in infrastructure work: look a few moves ahead, protect what matters most, and stay calm when the position gets complicated.',
+  opening: 'Italian Game',
+  moves: '1. e4 e5 2. Nf3 Nc6 3. Bc4',
+}
