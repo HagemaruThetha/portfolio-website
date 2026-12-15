@@ -56,6 +56,7 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero__ribbon" aria-hidden="true">
+          <span className="ribbon ribbon--glow" />
           <span className="ribbon ribbon--main" />
           <span className="ribbon ribbon--rim" />
         </div>
