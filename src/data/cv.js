@@ -359,11 +359,11 @@ export const chess = {
       board: ['rnbqkbnr', 'pp.ppppp', '........', '..p.....', '....P...', '........', 'PPPP.PPP', 'RNBQKBNR'],
     },
     {
-      name: 'Indian Game',
-      moves: '1. d4 Nf6',
-      from: 'g8',
-      to: 'f6',
-      board: ['rnbqkb.r', 'pppppppp', '.....n..', '........', '...P....', '........', 'PPP.PPPP', 'RNBQKBNR'],
+      name: "King's Indian Defence",
+      moves: '1. d4 Nf6 2. c4 g6 3. Nc3 Bg7',
+      from: 'f8',
+      to: 'g7',
+      board: ['rnbqk..r', 'ppppppbp', '.....np.', '........', '..PP....', '..N.....', 'PP..PPPP', 'R.BQKBNR'],
     },
     {
       name: 'Ruy Lopez',
