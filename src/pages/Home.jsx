@@ -16,6 +16,7 @@ import photo1200 from '../assets/zharif-aws-1200.webp'
 import photo640 from '../assets/zharif-aws-640.webp'
 import OffTheClock from '../components/OffTheClock.jsx'
 import DeedsShowcase from '../components/fx/DeedsShowcase.jsx'
+import HeroRibbon from '../components/fx/HeroRibbon.jsx'
 import Faq from '../components/fx/Faq.jsx'
 import ScrollFillText from '../components/fx/ScrollFillText.jsx'
 import WhySection from '../components/fx/WhySection.jsx'
@@ -55,11 +56,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero__ribbon" aria-hidden="true">
-          <span className="ribbon ribbon--glow" />
-          <span className="ribbon ribbon--main" />
-          <span className="ribbon ribbon--rim" />
-        </div>
+        <HeroRibbon />
         <div className="container hero__inner">
           <div className="hero__text">
             <p className="hero__kicker mono">Cloud engineer · AWS · Linux · Networking</p>

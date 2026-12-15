@@ -3885,101 +3885,61 @@ a.contact-card:hover {
   border-bottom: 1px solid var(--line);
 }
 
-.hero__ribbon {
+/* Hero ribbon: one curved crescent, red with a blue rim, after the reference */
+.hero-ribbon {
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-
-.ribbon {
-  position: absolute;
-  left: -15%;
-  width: 135%;
-  border-radius: 50%;
-  transform: rotate(-24deg);
-  will-change: transform;
-}
-
-/* Wide soft bloom behind the ribbon */
-.ribbon--glow {
-  top: 22%;
-  height: 58%;
-  background: linear-gradient(100deg, rgba(133, 27, 36, 0.9), rgba(214, 51, 43, 0.9) 40%, rgba(79, 155, 255, 0.85) 80%);
-  filter: blur(90px);
-  opacity: 0.55;
-  animation: ribbon-wave 14s ease-in-out infinite alternate-reverse;
-}
-
-/* The ribbon itself: strong colour that flows along its length */
-.ribbon--main {
-  top: 32%;
-  height: 36%;
   overflow: hidden;
-  filter: blur(22px) saturate(1.25);
-  opacity: 0.95;
-  animation: ribbon-wave 9s ease-in-out infinite alternate;
 }
 
-.ribbon--main::before {
-  content: '';
+.hero-ribbon__svg {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 200%;
-  background: linear-gradient(
-    90deg,
-    #851b24 0%,
-    #d6332b 14%,
-    #ff6a4d 22%,
-    #c25a8a 32%,
-    #4f9bff 42%,
-    #8cc8ff 50%,
-    #4f9bff 58%,
-    #c25a8a 68%,
-    #ff6a4d 78%,
-    #d6332b 86%,
-    #851b24 100%
-  );
-  animation: ribbon-flow 10s linear infinite;
+  right: -4%;
+  top: -4%;
+  width: 78%;
+  height: 112%;
 }
 
-/* A bright rim along the ribbon's top edge */
-.ribbon--rim {
-  top: 36%;
-  height: 6%;
-  background: linear-gradient(90deg, transparent, rgba(180, 225, 255, 1) 28%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 180, 160, 1) 72%, transparent);
-  filter: blur(9px);
-  opacity: 0.8;
-  mix-blend-mode: screen;
-  animation: ribbon-wave 9s ease-in-out infinite alternate;
+.hero-ribbon__shape {
+  transform-box: view-box;
+  transform-origin: 50% 60%;
+  animation: ribbon-sway 14s ease-in-out infinite alternate;
 }
 
-@keyframes ribbon-wave {
+/* The rim breathes a little, so the blue edge shimmers as it moves */
+.hero-ribbon__rim {
+  transform: translate(-40px, -28px);
+  animation: rim-shift 7s ease-in-out infinite alternate;
+}
+
+@keyframes ribbon-sway {
   0% {
-    transform: rotate(-28deg) translate3d(-6%, 4%, 0) scaleY(0.85);
+    transform: rotate(-3deg) translate(-2%, 2%) scale(1);
   }
   50% {
-    transform: rotate(-21deg) translate3d(0, -3%, 0) scaleY(1.15);
+    transform: rotate(1.5deg) translate(1%, -1%) scale(1.05);
   }
   100% {
-    transform: rotate(-15deg) translate3d(6%, -8%, 0) scaleY(0.95);
+    transform: rotate(3deg) translate(3%, -3%) scale(0.98);
   }
 }
 
-@keyframes ribbon-flow {
+@keyframes rim-shift {
   from {
-    transform: translateX(0);
+    transform: translate(-34px, -22px);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate(-50px, -36px);
   }
 }
 
-/* Keep the intro readable over a brighter ribbon */
-.hero__ribbon::after {
+/* Keep the intro readable where the ribbon passes behind it */
+.hero-ribbon::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(13, 13, 15, 0.6) 0%, rgba(13, 13, 15, 0.32) 45%, transparent 70%);
+  background: linear-gradient(90deg, rgba(13, 13, 15, 0.62) 0%, rgba(13, 13, 15, 0.3) 42%, transparent 62%);
 }
 
 .hero__inner {
@@ -4645,30 +4605,21 @@ a.contact-card:hover {
     padding-left: 0;
   }
 
-  .hero__ribbon::after {
+  .hero-ribbon::after {
     background: linear-gradient(180deg, rgba(13, 13, 15, 0.3) 0%, rgba(13, 13, 15, 0.62) 40%, rgba(13, 13, 15, 0.45) 100%);
   }
 
-  .ribbon--glow {
-    top: 10%;
-    height: 34%;
-  }
-
-  .ribbon--main {
-    top: 16%;
-    height: 22%;
-    filter: blur(16px) saturate(1.25);
-  }
-
-  .ribbon--rim {
-    top: 19%;
-    height: 4%;
+  .hero-ribbon__svg {
+    right: -40%;
+    top: -6%;
+    width: 160%;
+    height: 80%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ribbon,
-  .ribbon--main::before,
+  .hero-ribbon__shape,
+  .hero-ribbon__rim,
   .page-header::before,
   .page-header::after,
   .site-footer::before,
