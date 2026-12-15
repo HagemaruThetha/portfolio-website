@@ -3,15 +3,15 @@ import { whyMe } from '../../data/cv.js'
 
 const icons = [Cable, Landmark, ShieldCheck, ScrollText]
 
-// Why House Zhafran: four reasons under a glowing horizon
+// Why work with me: four reasons under a rising glow
 export default function WhySection() {
   return (
     <section className="band why">
       <div className="why__horizon" aria-hidden="true" />
       <div className="container">
         <div className="why__head" data-reveal>
-          <p className="why__kicker">Why House Zhafran</p>
-          <h2 className="why__title">Why hire this sworn sword</h2>
+          <p className="why__kicker">Why me</p>
+          <h2 className="why__title">Why work with me</h2>
         </div>
         <div className="why__grid">
           {whyMe.map((w, i) => {

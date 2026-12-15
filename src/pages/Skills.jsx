@@ -8,16 +8,16 @@ export default function Skills() {
   return (
     <>
       <PageHeader
-        tag="IV"
-        kicker="Skills"
-        title="The Armoury"
-        intro="The tools I wield, the seals of mastery I earned and the tourneys I entered"
+        tag="04"
+        kicker="Toolkit"
+        title="Skills"
+        intro="The tools I use, the certifications I earned and the competitions I entered"
         meta={`${skills.length} skill areas · ${certifications.length} certifications · ${accomplishments.length} CTF competitions`}
       />
 
       <section className="band">
         <div className="container">
-          <SectionTitle title="Arms by Rank" icon={Layers} />
+          <SectionTitle title="Full stack" icon={Layers} />
           <p className="band__intro">Every tool I have used, grouped from the cloud at the top down to network hardware, with where I used it</p>
           <StackLayers />
         </div>
@@ -25,7 +25,7 @@ export default function Skills() {
 
       <section className="band">
         <div className="container split">
-          <SectionTitle title="Crafts and Trades" icon={ListChecks} />
+          <SectionTitle title="Skills" icon={ListChecks} />
           <div className="split__body skill-groups">
             {skills.map((g) => (
               <div key={g.group} className="skill-group">
@@ -46,7 +46,7 @@ export default function Skills() {
 
       <section className="band">
         <div className="container split">
-          <SectionTitle title="Seals of Mastery" icon={BadgeCheck} count={certifications.length} />
+          <SectionTitle title="Certifications" icon={BadgeCheck} count={certifications.length} />
           <ol className="split__body rows">
             {certifications.map((c) => (
               <li key={c.title} className="row">
@@ -68,7 +68,7 @@ export default function Skills() {
 
       <section className="band">
         <div className="container split">
-          <SectionTitle title="Tourney Honours" icon={Award} count={accomplishments.length} />
+          <SectionTitle title="Accomplishments" icon={Award} count={accomplishments.length} />
           <div className="split__body wins">
             {accomplishments.map((a) => (
               <article key={a.title} className="card win">

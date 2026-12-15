@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bird } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
 import { TechIcon } from '../components/TechIcon.jsx'
 import RavenForm from '../components/fx/RavenForm.jsx'
 import { PageHeader } from '../components/ui.jsx'
@@ -8,10 +8,10 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        tag="V"
-        kicker="Contact"
-        title="Send a Raven"
-        intro="Open to cloud engineering and infrastructure roles. My ravens fly by email and LinkedIn."
+        tag="05"
+        kicker="Get in touch"
+        title="Contact"
+        intro="Open to cloud engineering and infrastructure roles. Send a message here, by email or on LinkedIn."
       />
 
       <section className="band band--tight">
@@ -24,10 +24,10 @@ export default function Contact() {
               <a className="card contact-card" href={`mailto:${profile.email}`}>
                 <span className="contact-card__head">
                   <span className="contact-card__icon">
-                    <Bird size={18} strokeWidth={1.5} aria-hidden="true" />
+                    <Mail size={18} strokeWidth={1.5} aria-hidden="true" />
                   </span>
                 </span>
-                <span className="muted-line">Raven by email</span>
+                <span className="muted-line">Email</span>
                 <span className="contact-card__value">{profile.email}</span>
               </a>
             </li>
@@ -42,7 +42,7 @@ export default function Contact() {
               </a>
             </li>
           </ul>
-          <p className="muted-line contact-note">References available on request, sealed and sent by raven</p>
+          <p className="muted-line contact-note">References available on request</p>
             </div>
           </div>
         </div>

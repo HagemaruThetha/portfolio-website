@@ -257,7 +257,7 @@ export const personal = {
     chant: 'Glory, glory, Man United',
   },
   ctf: {
-    title: 'Capture the flag tourneys',
+    title: 'Capture the flag',
     figure: '2nd place',
     text: 'At UUM CTF in April 2025, and I competed with a team at Cyber Quest CTF in November 2025',
   },
@@ -340,6 +340,6 @@ export const faq = [
   },
   {
     q: 'How do I reach you?',
-    a: 'Send a raven through the form on the contact page, by email, or on LinkedIn.',
+    a: 'Use the form on the contact page, send an email, or message me on LinkedIn.',
   },
 ]

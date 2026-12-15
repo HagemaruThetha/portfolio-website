@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
-import Sigil from '../Sigil.jsx'
 
-const lines = ['Lighting the torches...', 'Raising the portcullis...', 'Summoning the ravens...']
+const lines = ['Resolving zharifzhafran.xyz...', 'Provisioning instance...', 'Loading portfolio...']
 
-// The gates of House Zhafran: a short boot sequence, once per visit
+// A short boot sequence once per visit, then the gradient curtain lifts
 export default function Intro() {
   const [phase, setPhase] = useState(() => {
     try {
@@ -49,7 +48,7 @@ export default function Intro() {
       <div className="intro__gate intro__gate--left" />
       <div className="intro__gate intro__gate--right" />
       <div className="intro__panel">
-        <Sigil size={120} />
+        <span className="intro__mark" aria-hidden="true">ZZ</span>
         <ul className="intro__log">
           {lines.map((l, i) => (
             <li key={l} className={i < shown ? 'is-on' : ''}>
@@ -58,7 +57,7 @@ export default function Intro() {
             </li>
           ))}
           <li className={shown === lines.length ? 'is-on intro__welcome' : 'intro__welcome'}>
-            Welcome to House Zhafran
+            Zharif Zhafran · Cloud Engineer
           </li>
         </ul>
         <span className="intro__skip">Click to enter</span>

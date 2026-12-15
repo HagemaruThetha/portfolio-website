@@ -33,8 +33,8 @@ const entries = [
 const filters = ['All', 'Work', 'Internship', 'Education']
 
 const groups = [
-  { title: 'In Service', kinds: ['Work', 'Internship'], icon: Briefcase },
-  { title: 'Halls of Learning', kinds: ['Education'], icon: GraduationCap },
+  { title: 'Professional', kinds: ['Work', 'Internship'], icon: Briefcase },
+  { title: 'Education', kinds: ['Education'], icon: GraduationCap },
 ]
 
 const hasDetails = (entry) => entry.points.length > 0 || Boolean(entry.stack)
@@ -105,10 +105,10 @@ export default function Career() {
   return (
     <>
       <PageHeader
-        tag="II"
-        kicker="Career"
-        title="The Journey"
-        intro="From Jitra to the cloud: every hall I studied in and every house I served, newest first"
+        tag="02"
+        kicker="Experience"
+        title="Career"
+        intro="From school in Jitra to the cloud: where I studied and where I have worked, newest first"
         meta={`${counts.Work} work roles · ${counts.Internship} internships · ${counts.Education} schools and universities`}
       />
 

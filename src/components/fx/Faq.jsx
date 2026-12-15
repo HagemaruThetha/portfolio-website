@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react'
 import { SectionTitle } from '../ui.jsx'
 import { faq } from '../../data/cv.js'
 
-// Questions from the Realm: an accordion, one answer open at a time
+// Questions: an accordion, one answer open at a time
 export default function Faq() {
   const [open, setOpen] = useState(0)
   const half = Math.ceil(faq.length / 2)
@@ -11,7 +11,7 @@ export default function Faq() {
   return (
     <section className="band">
       <div className="container">
-        <SectionTitle title="Questions from the Realm" />
+        <SectionTitle title="Questions" />
         <div className="faq">
           {columns.map((col, c) => (
             <div key={c} className="faq__col">

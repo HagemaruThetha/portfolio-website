@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Bird, Menu, X } from 'lucide-react'
-import Dragons from './Dragons.jsx'
+import { Mail, Menu, X } from 'lucide-react'
 import Cursor from './fx/Cursor.jsx'
 import Intro from './fx/Intro.jsx'
 import RavenFab from './fx/RavenFab.jsx'
 import ScrollProgress from './fx/ScrollProgress.jsx'
 import { useReveal, useSpotlight } from './fx/useReveal.js'
-import Sigil from './Sigil.jsx'
 import { TechIcon } from './TechIcon.jsx'
 import { profile } from '../data/cv.js'
 import { allPages, pages } from '../lib/site.js'
@@ -25,8 +23,8 @@ function Header() {
     <header className="site-header">
       <div className="container site-header__inner">
         <Link className="wordmark" to="/">
-          <Sigil size={26} ribbon={false} />
-          <span>House Zhafran</span>
+          <span className="wordmark__mark" aria-hidden="true">ZZ</span>
+          <span>Zharif Zhafran</span>
         </Link>
         <nav className="site-nav" aria-label="Primary">
           {pages.map((p) => (
@@ -36,8 +34,7 @@ function Header() {
           ))}
         </nav>
         <Link className="btn btn--small btn--secondary site-header__cta" to="/contact">
-          <Bird size={14} strokeWidth={1.5} aria-hidden="true" />
-          Send a Raven
+          Contact
         </Link>
         <button
           className="menu-button"
@@ -69,10 +66,9 @@ function Footer() {
       <div className="container">
         <div className="footer-cta">
           <div className="footer-cta__lead">
-            <Sigil size={72} />
             <div>
-              <p className="footer-cta__title">Seeking a sworn sword for the cloud?</p>
-              <p className="muted-line">Send a raven by email or LinkedIn and I will answer</p>
+              <p className="footer-cta__title">Hiring for a cloud or infrastructure role?</p>
+              <p className="muted-line">Send a message by email or LinkedIn and I will reply</p>
             </div>
           </div>
           <div className="footer-cta__actions">
@@ -81,14 +77,14 @@ function Footer() {
               LinkedIn
             </a>
             <a className="btn btn--primary" href={`mailto:${profile.email}`}>
-              <Bird size={16} strokeWidth={1.5} aria-hidden="true" />
-              Send a raven
+              <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
+              Email me
             </a>
           </div>
         </div>
         <div className="site-footer__bottom">
           <span>
-            {profile.name}, of House Zhafran · <span className="footer-chant">Glory, glory, Man United</span>
+            {profile.name} · <span className="footer-chant">Glory, glory, Man United</span>
           </span>
           <nav className="footer-nav" aria-label="Footer">
             {allPages.map((p) => (
@@ -119,7 +115,6 @@ export default function Layout() {
       <Intro />
       <Cursor />
       <ScrollProgress />
-      <Dragons />
       <a className="skip-link" href="#main">
         Skip to content
       </a>

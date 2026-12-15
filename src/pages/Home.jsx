@@ -7,8 +7,7 @@ import {
   FolderGit2,
   GraduationCap,
   Layers,
-  Bird,
-  Crown,
+  Mail,
   Server,
   ShieldCheck,
   Wrench,
@@ -20,7 +19,6 @@ import DeedsShowcase from '../components/fx/DeedsShowcase.jsx'
 import Faq from '../components/fx/Faq.jsx'
 import ScrollFillText from '../components/fx/ScrollFillText.jsx'
 import WhySection from '../components/fx/WhySection.jsx'
-import Sigil from '../components/Sigil.jsx'
 import OrgLogo from '../components/OrgLogo.jsx'
 import StackBoard from '../components/StackBoard.jsx'
 import { SectionTitle } from '../components/ui.jsx'
@@ -57,16 +55,16 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <div className="hero__ribbon" aria-hidden="true">
+          <span className="ribbon ribbon--main" />
+          <span className="ribbon ribbon--rim" />
+        </div>
         <div className="container hero__inner">
           <div className="hero__text">
-            <p className="hero__house">House Zhafran · We Build in the Clouds</p>
+            <p className="hero__kicker mono">Cloud engineer · AWS · Linux · Networking</p>
             <h1>
               {profile.firstNames} <span className="hero__surname">{profile.surname}</span>
             </h1>
-            <p className="hero__titles">
-              <Crown size={16} strokeWidth={1.5} aria-hidden="true" />
-              First of His Name · Keeper of the Cloud · Warden of the Server Racks
-            </p>
             <p className="hero__role">
               <span className="status-dot" aria-hidden="true" />
               {profile.role} · {experience[0].company}
@@ -92,16 +90,15 @@ export default function Home() {
             </dl>
             <div className="hero__actions">
               <a className="btn btn--primary" href={`mailto:${profile.email}`}>
-                <Bird size={16} strokeWidth={1.5} aria-hidden="true" />
-                Send a raven
+                <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
+                Email me
               </a>
               <Link className="btn btn--secondary" to="/about">
-                Read my lineage
+                About me
               </Link>
             </div>
           </div>
           <figure className="hero__photo" onPointerMove={tilt} onPointerLeave={untilt}>
-            <Sigil size={92} className="hero__sigil" />
             <img
               src={photo640}
               srcSet={`${photo640} 640w, ${photo1200} 1200w`}
@@ -111,6 +108,34 @@ export default function Home() {
               fetchPriority="high"
               alt="Zharif smiling with a thumbs up in front of an AWS logo on a wooden wall"
             />
+            <figcaption className="spec">
+              <div className="spec__head">
+                <span className="spec__glyph" aria-hidden="true">▼</span>
+                <span>
+                  <strong>Zharif Zhafran</strong>
+                  <em>Cloud engineer</em>
+                </span>
+              </div>
+              <dl className="spec__grid">
+                <div>
+                  <dt>Role</dt>
+                  <dd>Junior</dd>
+                </div>
+                <div>
+                  <dt>Cloud</dt>
+                  <dd>AWS</dd>
+                </div>
+                <div>
+                  <dt>OS</dt>
+                  <dd>Linux</dd>
+                </div>
+                <div>
+                  <dt>Cisco</dt>
+                  <dd>2 courses</dd>
+                </div>
+              </dl>
+              <p className="spec__foot">851B24 · D6332B · 4F9BFF · F1C278 · 2026</p>
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -135,7 +160,7 @@ export default function Home() {
       <section className="band statement">
         <div className="container">
           <p className="statement__kicker" data-reveal>
-            The tale so far
+            About me
           </p>
           <ScrollFillText text={profile.summary[0]} className="statement__text" />
         </div>
@@ -143,14 +168,14 @@ export default function Home() {
 
       <section className="band">
         <div className="container">
-          <SectionTitle title="Weapons of Choice" icon={Layers} />
+          <SectionTitle title="My stack" icon={Layers} />
           <StackBoard rows={boardRows} />
           <div className="board__footer">
             <p className="muted-line">
               {toolCount} tools across {stackLayers.length} layers, from AWS down to the server rack
             </p>
             <Link className="btn btn--secondary" to="/skills">
-              Enter the armoury
+              See the full stack
               <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
@@ -159,7 +184,7 @@ export default function Home() {
 
       <section className="band">
         <div className="container">
-          <SectionTitle title="Recent Service" icon={Briefcase} link={{ to: '/career', label: 'The whole journey' }} />
+          <SectionTitle title="Recent roles" icon={Briefcase} link={{ to: '/career', label: 'Full career' }} />
           <ol className="role-list">
             {experience.slice(0, 3).map((job) => (
               <li key={job.role + job.company}>
@@ -185,16 +210,16 @@ export default function Home() {
 
       <section className="band">
         <div className="container">
-          <SectionTitle title="Great Deeds" icon={FolderGit2} />
+          <SectionTitle title="Selected projects" icon={FolderGit2} />
           <DeedsShowcase />
         </div>
       </section>
 
-      <OffTheClock link={{ to: '/about', label: 'Read my lineage' }} />
+      <OffTheClock link={{ to: '/about', label: 'More about me' }} />
 
       <section className="band">
         <div className="container">
-          <SectionTitle title="Domains I Hold" icon={Wrench} link={{ to: '/skills', label: 'Visit the armoury' }} />
+          <SectionTitle title="What I work on" icon={Wrench} link={{ to: '/skills', label: 'All skills' }} />
           <div className="focus-grid">
             {focusAreas.map((f, i) => {
               const Icon = focusIcons[i]

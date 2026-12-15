@@ -24,4 +24,4 @@ npm run preview
 
 ## Design
 
-The visual design follows the [unslop](https://github.com/heydamir/unslop) method by Damir Sokolovsky (CC BY 4.0): an original epic-fantasy theme (House Zhafran): dark stone, parchment, old gold and the reds, Cinzel and EB Garamond, built on a 4px spacing grid. The hero visual is the WordPress-on-AWS project drawn as a VPC diagram in `src/components/ArchitectureDiagram.jsx`.
+The visual design follows the [unslop](https://github.com/heydamir/unslop) method by Damir Sokolovsky (CC BY 4.0): a gradient theme after "Gradients made from code" by Danny Stuart: near-black with film grain, a red-to-blue ribbon and an amber rise, Geist Sans with IBM Plex Mono spec labels, on a 4px spacing grid. The hero visual is the WordPress-on-AWS project drawn as a VPC diagram in `src/components/ArchitectureDiagram.jsx`.

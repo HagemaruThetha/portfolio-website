@@ -14,7 +14,7 @@ const visuals = {
 
 const SLIDE_MS = 7000
 
-// Great Deeds: one project at a time, turning on its own like a slow banner
+// Selected projects: one at a time, turning on its own
 export default function DeedsShowcase() {
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(
@@ -60,11 +60,11 @@ export default function DeedsShowcase() {
           </ul>
           <div className="deeds__links">
             <Link className="text-link" to={`/projects#${p.id}`}>
-              Read the full deed
+              Read more
               <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </Link>
             <Link className="text-link text-link--quiet" to="/projects">
-              All deeds
+              All projects
               <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>

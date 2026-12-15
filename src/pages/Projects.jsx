@@ -18,10 +18,10 @@ export default function Projects() {
   return (
     <>
       <PageHeader
-        tag="III"
-        kicker="Projects"
-        title="Deeds"
-        intro="Works of cloud architecture, network security and data analysis"
+        tag="03"
+        kicker="Work"
+        title="Projects"
+        intro="Cloud architecture, network security and data analysis projects"
         meta={`${projects.length} projects · 1 cloud architecture · 2 security analysis`}
       />
 

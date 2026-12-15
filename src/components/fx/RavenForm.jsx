@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Bird, CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, Send } from 'lucide-react'
 
 const encode = (data) =>
   Object.entries(data)
     .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
     .join('&')
 
-// Send a Raven: a real form handled by Netlify Forms (the hidden twin lives in index.html)
+// Contact form handled by Netlify Forms (the hidden twin lives in index.html)
 export default function RavenForm() {
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
@@ -23,7 +23,7 @@ export default function RavenForm() {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: encode({ 'form-name': 'raven', ...data }),
       })
-      if (!res.ok) throw new Error(`The raven came back (${res.status})`)
+      if (!res.ok) throw new Error(`The message was not sent (${res.status})`)
       form.reset()
       setStatus('sent')
     } catch (err) {
@@ -36,7 +36,7 @@ export default function RavenForm() {
     return (
       <div className="raven-form raven-form--sent" role="status">
         <CheckCircle2 size={28} strokeWidth={1.5} aria-hidden="true" />
-        <h3>Your raven has flown</h3>
+        <h3>Message sent</h3>
         <p>Thank you. I will read your message and reply by email.</p>
         <button type="button" className="btn btn--secondary" onClick={() => setStatus('idle')}>
           Send another
@@ -60,7 +60,7 @@ export default function RavenForm() {
           Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" />
         </label>
       </p>
-      <h3 className="raven-form__title">Write your letter</h3>
+      <h3 className="raven-form__title">Send a message</h3>
       <div className="raven-form__row">
         <label className="field">
           <span>Your name</span>
@@ -77,7 +77,7 @@ export default function RavenForm() {
           <input name="company" autoComplete="organization" />
         </label>
         <label className="field">
-          <span>Reason for the raven</span>
+          <span>Reason</span>
           <select name="reason" defaultValue="Job opportunity">
             <option>Job opportunity</option>
             <option>Internship or project</option>
@@ -96,8 +96,8 @@ export default function RavenForm() {
         </p>
       )}
       <button className="btn btn--primary" type="submit" disabled={status === 'sending'}>
-        <Bird size={16} strokeWidth={1.5} aria-hidden="true" />
-        {status === 'sending' ? 'The raven is flying...' : 'Send the raven'}
+        <Send size={16} strokeWidth={1.5} aria-hidden="true" />
+        {status === 'sending' ? 'Sending...' : 'Send message'}
       </button>
     </form>
   )
