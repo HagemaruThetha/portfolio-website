@@ -344,11 +344,33 @@ export const faq = [
   },
 ]
 
-// About page: chess
+// About page: chess, with the openings I like playing most.
+// Boards are written rank 8 first; uppercase is white, lowercase is black, '.' is empty.
 export const chess = {
   title: 'Chess',
   lead: 'I love playing chess.',
-  text: 'It trains the same habits I use in infrastructure work: look a few moves ahead, protect what matters most, and stay calm when the position gets complicated.',
-  opening: 'Italian Game',
-  moves: '1. e4 e5 2. Nf3 Nc6 3. Bc4',
+  text: 'These are the openings I like playing most. Pick one to see it on the board.',
+  openings: [
+    {
+      name: 'Sicilian Defence',
+      moves: '1. e4 c5',
+      from: 'c7',
+      to: 'c5',
+      board: ['rnbqkbnr', 'pp.ppppp', '........', '..p.....', '....P...', '........', 'PPPP.PPP', 'RNBQKBNR'],
+    },
+    {
+      name: 'Indian Game',
+      moves: '1. d4 Nf6',
+      from: 'g8',
+      to: 'f6',
+      board: ['rnbqkb.r', 'pppppppp', '.....n..', '........', '...P....', '........', 'PPP.PPPP', 'RNBQKBNR'],
+    },
+    {
+      name: 'Ruy Lopez',
+      moves: '1. e4 e5 2. Nf3 Nc6 3. Bb5',
+      from: 'f1',
+      to: 'b5',
+      board: ['r.bqkbnr', 'pppp.ppp', '..n.....', '.B..p...', '....P...', '.....N..', 'PPPP.PPP', 'RNBQK..R'],
+    },
+  ],
 }

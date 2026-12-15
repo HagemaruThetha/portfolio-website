@@ -4713,3 +4713,93 @@ a.contact-card:hover {
     max-width: 320px;
   }
 }
+
+.chess__label {
+  margin-top: 22px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold) !important;
+}
+
+.openings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.opening {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-2);
+  text-align: left;
+  transition:
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.opening:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.opening.is-active {
+  border-color: rgba(241, 194, 120, 0.7);
+  background: rgba(241, 194, 120, 0.08);
+  color: var(--text);
+}
+
+.opening__name {
+  font-size: 15.5px;
+  font-weight: 500;
+}
+
+.opening__moves {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.chess__board {
+  animation: board-in 400ms var(--ease);
+}
+
+@keyframes board-in {
+  from {
+    opacity: 0.4;
+  }
+}
+
+.chess-piece.is-new {
+  animation: piece-in 500ms var(--ease);
+}
+
+@keyframes piece-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .opening {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chess__board,
+  .chess-piece.is-new {
+    animation: none;
+  }
+}

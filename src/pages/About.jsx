@@ -12,7 +12,7 @@ export default function About() {
         tag="01"
         kicker="Profile"
         title="About"
-        intro="Who I am, where I studied, the languages I speak, my love of chess and what I do off the clock"
+        intro="Who I am, where I studied, the languages I speak, the chess openings I love and what I do off the clock"
         meta={`${profile.role} · ${experience[0].company}`}
       />
 
