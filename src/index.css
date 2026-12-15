@@ -1628,6 +1628,20 @@ a.contact-card:hover {
   color: rgba(255, 255, 255, 0.78);
 }
 
+/* The amber rise in the stats strip drifts like the header glows */
+.band--red::before {
+  content: '';
+  position: absolute;
+  inset: -60% -25%;
+  background: radial-gradient(ellipse 45% 55% at 50% 80%, var(--gold) 0%, var(--bronze) 30%, #5a2c0c 58%, transparent 80%);
+  animation: rise-drift 11s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.band--red > .container {
+  position: relative;
+}
+
 .band--red .stats dd {
   color: #ffffff;
 }
@@ -3747,14 +3761,55 @@ h3 {
   border-bottom: 1px solid var(--line);
 }
 
-.page-header::before {
+.page-header::before,
+.page-header::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 60% 120% at 80% 120%, rgba(241, 194, 120, 0.45), transparent 60%),
-    radial-gradient(ellipse 50% 90% at 95% 110%, rgba(183, 130, 80, 0.6), transparent 70%);
+  inset: -30% -20%;
   pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* The amber rise: a glow that drifts and breathes */
+.page-header::before {
+  background:
+    radial-gradient(ellipse 55% 85% at 76% 98%, rgba(241, 194, 120, 0.7), transparent 62%),
+    radial-gradient(ellipse 45% 75% at 92% 92%, rgba(183, 130, 80, 0.85), transparent 70%);
+  animation: rise-drift 12s ease-in-out infinite alternate;
+}
+
+/* A second, warmer layer moving the other way */
+.page-header::after {
+  background:
+    radial-gradient(ellipse 36% 60% at 60% 102%, rgba(247, 228, 172, 0.45), transparent 65%),
+    radial-gradient(ellipse 40% 65% at 100% 72%, rgba(214, 120, 60, 0.45), transparent 70%);
+  animation: rise-drift-alt 9s ease-in-out infinite alternate;
+}
+
+@keyframes rise-drift {
+  0% {
+    transform: translate3d(4%, 6%, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(-6%, -2%, 0) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-12%, 3%, 0) scale(1.05);
+    opacity: 0.85;
+  }
+}
+
+@keyframes rise-drift-alt {
+  0% {
+    transform: translate3d(-8%, 4%, 0) scale(1.1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(8%, -6%, 0) scale(0.95);
+    opacity: 0.95;
+  }
 }
 
 .page-header__inner {
@@ -4070,8 +4125,9 @@ a.contact-card:hover {
 
 /* Stats: an amber rise strip */
 .band--red {
-  background:
-    radial-gradient(ellipse 70% 140% at 50% 130%, var(--gold) 0%, var(--bronze) 30%, #5a2c0c 55%, var(--brown) 80%);
+  position: relative;
+  overflow: hidden;
+  background: var(--brown);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -4301,10 +4357,22 @@ a.contact-card:hover {
   position: relative;
   overflow: hidden;
   border-top: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20% -10%;
   background:
-    radial-gradient(ellipse 60% 90% at 50% 140%, rgba(241, 194, 120, 0.55), transparent 70%),
-    radial-gradient(ellipse 80% 120% at 50% 160%, rgba(183, 130, 80, 0.5), transparent 70%),
-    var(--bg-deep);
+    radial-gradient(ellipse 40% 60% at 50% 110%, rgba(241, 194, 120, 0.55), transparent 70%),
+    radial-gradient(ellipse 60% 80% at 50% 125%, rgba(183, 130, 80, 0.5), transparent 70%);
+  animation: rise-drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.site-footer > .container {
+  position: relative;
 }
 
 .footer-cta__title {
@@ -4600,7 +4668,11 @@ a.contact-card:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .ribbon,
-  .ribbon--main::before {
+  .ribbon--main::before,
+  .page-header::before,
+  .page-header::after,
+  .site-footer::before,
+  .band--red::before {
     animation: none;
   }
 }
